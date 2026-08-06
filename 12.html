@@ -10,7 +10,7 @@
 <form id="registrationForm">
   <label>Name: <input type="text" id="name" /></label><br />
   <label>Email: <input type="text" id="email" /></label><br />
-  <label>Password: <input type="password" id="password" /></label><br />
+  <label>Mobilenumber: <input type="number" id="mobilenumber" /></label><br />
   <button type="submit">Register</button>
   <p id="errorMsg" style="color: red;"></p>
 </form>
@@ -43,7 +43,7 @@
     errorMsg.style.color = "green";
     errorMsg.textContent = "Registration successful!";
 
-    // See Q13 for saving to localStorage
+    /
     saveCustomerData({ name, email, mobilenumber });
   });
 </script>

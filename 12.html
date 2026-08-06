@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<form id="registrationForm">
+  <label>Name: <input type="text" id="name" /></label><br />
+  <label>Email: <input type="text" id="email" /></label><br />
+  <label>Password: <input type="password" id="password" /></label><br />
+  <button type="submit">Register</button>
+  <p id="errorMsg" style="color: red;"></p>
+</form>
+
+<script>
+  document.getElementById('registrationForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobilenumber = document.getElementById('mobilenumber').value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    const nameRegex = /^[A-Za-z\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameRegex.test(name)) {
+      errorMsg.textContent = "Name must contain only alphabets.";
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      errorMsg.textContent = "Please enter a valid email address.";
+      return;
+    }
+    if (mobilenumber.length <= 10) {
+      errorMsg.textContent = "Password must be at least 10 characters long.";
+      return;
+    }
+
+    errorMsg.style.color = "green";
+    errorMsg.textContent = "Registration successful!";
+
+    // See Q13 for saving to localStorage
+    saveCustomerData({ name, email, mobilenumber });
+  });
+</script>
+</body>
+</html>

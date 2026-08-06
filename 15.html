@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Daily Orders: <span id="counterValue">0</span></p>
+<button id="incrementBtn">+</button>
+<button id="decrementBtn">-</button>
+<button id="resetBtn">Reset</button>
+
+<script>
+  let orderCount = 0;
+  const counterDisplay = document.getElementById('counterValue');
+
+  function updateDisplay() {
+    counterDisplay.textContent = orderCount;
+  }
+
+  document.getElementById('incrementBtn').addEventListener('click', () => {
+    orderCount++;
+    updateDisplay();
+  });
+
+  document.getElementById('decrementBtn').addEventListener('click', () => {
+    if (orderCount > 0) orderCount--;
+    updateDisplay();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    orderCount = 0;
+    updateDisplay();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+
+</html><button id="countOrdersBtn">Show Total Orders</button>
+<p id="orderCount"></p>
+
+<script>
+  let orders = [
+    { orderId: 1, customerName: "Alice" },
+    { orderId: 2, customerName: "Bob" },
+    { orderId: 3, customerName: "Charlie" }
+  ];
+
+  document.getElementById('countOrdersBtn').addEventListener('click', function () {
+    document.getElementById('orderCount').textContent =
+      `Total Orders Placed: ${orders.length}`;
+  });
+</script></body>
